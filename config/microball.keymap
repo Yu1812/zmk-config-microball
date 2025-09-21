@@ -50,8 +50,7 @@
             label = "TO_LAYER_0";
         };
     };
-
-    behaviors {
+    &behaviors {
                 lt_to_layer_0: lt_to_layer_0 {
             compatible = "zmk,behavior-hold-tap";
             label = "LAYER_TAP_TO_0";
@@ -60,6 +59,10 @@
             #binding-cells = <2>;
             tapping-term-ms = <200>;
         };
+    };
+
+    &mouse_scroll {
+        #sensor-binding-cells = <2>;
     };
 
     keymap {
