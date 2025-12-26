@@ -57,18 +57,20 @@
             bindings = <&mkp MB1>;
             key-positions = <18 19>;
             timeout-ms = <200>;
+            slow-release;
         };
 
         mouse-button2 {
             bindings = <&mkp MB2>;
             key-positions = <20 21>;
             timeout-ms = <200>;
+            slow-release;
         };
 
         mouse-button3 {
             bindings = <&lt_scroll 7 MCLK>;
             key-positions = <20 19>;
-            timeout-ms = <200>;
+            timeout-ms = <250>;
         };
 
         under {
@@ -352,8 +354,8 @@
             bindings = <
 &kp Q           &kp W       &kp E         &kp R          &kp T                                            &kp Y         &kp U         &kp I       &kp O          &kp P
 &kp A           &kp S       &kp D         &kp F          &kp G        &kp C_PP             &kp ESC        &left_window  &down_window  &up_window  &right_window  &kp ENTER
-&kp Z           &kp X       &kp C         &kp V          &kp B        &mo 4                &kp LEFT_WIN   &kp N         &kp M         &kp COMMA   &kp DOT        &kp SLASH
-&kp LEFT_SHIFT  &kp DELETE  &kp LEFT_ALT  &alt_tab_hold  &lt 3 LANG2  &mt LCTRL SPACE      &kp BACKSPACE  &lt 6 LANG1                                            &kp RIGHT_SHIFT
+&kp Z           &kp X       &kp C         &kp V          &kp B        &mo 4                &kp LEFT_ALT   &kp N         &kp M         &kp COMMA   &kp DOT        &kp SLASH
+&kp LEFT_SHIFT  &kp DELETE  &kp LEFT_GUI  &alt_tab_hold  &lt 3 LANG2  &mt LCTRL SPACE      &kp BACKSPACE  &lt 6 LANG1                                            &kp RIGHT_SHIFT
             >;
 
             sensor-bindings = <&encoder_cw_ccw>;
@@ -372,10 +374,10 @@
 
         GAME {
             bindings = <
-&kp ESC    &kp Q     &kp W         &kp E  &kp R                            &trans  &trans  &trans  &trans  &trans
-&kp LSHFT  &kp A     &kp S         &kp D  &kp F     &trans         &trans  &trans  &trans  &trans  &trans  &trans
-&kp TAB    &kp Z     &kp X         &kp C  &kp V     &trans         &trans  &trans  &trans  &trans  &trans  &trans
-&kp LCTRL  &kp LGUI  &kp LEFT_ALT  &kp B  &lt 11 G  &kp SPACE      &trans  &trans                          &trans
+&kp ESC    &kp Q     &kp W         &kp E  &kp R                           &trans  &trans  &trans  &trans  &trans
+&kp LSHFT  &kp A     &kp S         &kp D  &kp F    &trans         &trans  &trans  &trans  &trans  &trans  &trans
+&kp TAB    &kp Z     &kp X         &kp C  &kp V    &trans         &trans  &trans  &trans  &trans  &trans  &trans
+&kp LCTRL  &kp LGUI  &kp LEFT_ALT  &kp B  &lt 0 G  &kp SPACE      &trans  &trans                          &trans
             >;
         };
 
@@ -403,10 +405,10 @@
 
         BLUETOOTH {
             bindings = <
-&trans       &bt0          &trans        &trans        &trans                           &bt0    &bt1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&trans       &bt1          &trans        &trans        &trans  &trans      &trans       &trans  &trans  &trans        &trans        &trans
-&trans       &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans  &trans      &bootloader  &trans  &trans  &trans        &trans        &bt BT_CLR
-&numlock_on  &trans        &trans        &trans        &trans  &trans      &trans       &trans                                      &bt BT_CLR_ALL
+&trans       &bt0        &trans  &trans  &trans                           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
+&trans       &bt1        &trans  &trans  &trans  &trans      &trans       &bt BT_PRV    &trans        &trans        &bt BT_NXT    &trans
+&trans       &trans      &trans  &trans  &to 1   &to 0       &bootloader  &trans        &trans        &trans        &trans        &bt BT_CLR
+&numlock_on  &caps_word  &trans  &trans  &trans  &trans      &trans       &trans                                                  &bt BT_CLR_ALL
             >;
         };
 
@@ -454,15 +456,6 @@
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp LG(LEFT_BRACKET)  &trans  &trans  &kp LG(RIGHT_BRACKET)  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                &trans  &trans  &trans                 &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                       &trans
-            >;
-        };
-
-        GAME_NUM {
-            bindings = <
-&trans  &kp N1  &trans  &kp N2  &trans                      &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &kp N3  &trans      &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &kp N5  &trans  &kp N4  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
             >;
         };
     };
