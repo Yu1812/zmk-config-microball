@@ -30,11 +30,14 @@
     trackball_scroll_listener {
         compatible = "zmk,input-listener";
         device = <&trackball>;
-        layers = <7>;
+
         /* Layer 7 (SCROLL): convert trackball to scroll */
-        input-processors =
-            <&zip_xy_to_scroll_mapper>,
-            <&zip_scroll_scaler 1 8>;
+        scroll_layer {
+            layers = <7>;
+            input-processors =
+                <&zip_xy_to_scroll_mapper>,
+                <&zip_scroll_scaler 1 8>;
+        };
     };
 };
 
