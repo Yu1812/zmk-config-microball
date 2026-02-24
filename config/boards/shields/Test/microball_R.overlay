@@ -24,18 +24,13 @@
     trackball_listener {
         compatible = "zmk,input-listener";
         device = <&trackball>;
-        /* Default layer: normal cursor movement */
-    };
 
-    trackball_scroll_listener {
-        compatible = "zmk,input-listener";
-        device = <&trackball>;
-
-        /* Layer 7 (SCROLL): convert trackball to scroll */
+        /* Layer 7 (SCROLL): convert trackball to scroll instead of cursor */
         scroll_layer {
             layers = <7>;
             input-processors =
                 <&zip_xy_to_scroll_mapper>,
+                <&zip_scroll_transform (INPUT_TRANSFORM_Y_INVERT)>,
                 <&zip_scroll_scaler 1 8>;
         };
     };
