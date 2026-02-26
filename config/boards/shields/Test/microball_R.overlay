@@ -26,6 +26,9 @@
         compatible = "zmk,input-listener";
         device = <&trackball>;
 
+        /* Base: scale up cursor movement for responsiveness */
+        input-processors = <&zip_xy_scaler 4 3>;
+
         /* Layer 7 (SCROLL): convert trackball to scroll instead of cursor */
         scroll_layer {
             layers = <7>;
@@ -74,10 +77,9 @@
         motion-gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
         zephyr,axis-x = <INPUT_REL_Y>;
         zephyr,axis-y = <INPUT_REL_X>;
-        res-cpi = <400>;
+        res-cpi = <800>;
         invert-x;
         force-awake;
-        smart-mode;
     };
 };
 
